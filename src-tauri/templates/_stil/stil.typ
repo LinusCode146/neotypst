@@ -1,4 +1,4 @@
-// neotypst-stil 0.7.0
+// neotypst-stil 0.7.1
 // stil – einheitlicher Stil für Arbeitsblätter, Hausaufgaben und Lab-Protokolle.
 //
 //   #import "@local/stil:0.1.0": *
@@ -41,6 +41,28 @@
 #let _komma = math.class("normal", ",")
 #let _seq = [].func()
 #let _leer = [ ].func()
+
+/// Der reine Text eines Inhalts, auch aus Formeln (`$3,5$`); sonst `none`.
+#let _klartext(it) = {
+  if type(it) == str { return it }
+  if it.has("text") and type(it.text) == str { return it.text }
+  if it.func() == math.equation { return _klartext(it.body) }
+  if it.func() == _leer { return " " }
+  if it.has("children") {
+    let teile = it.children.map(_klartext)
+    if teile.contains(none) { return none }
+    return teile.join("")
+  }
+  if it.has("body") { return _klartext(it.body) }
+  none
+}
+
+/// Steht in einer Tabellenzelle nur eine Zahl (mit Vorzeichen, Komma,
+/// Tausenderpunkt, Prozent)? Dann wird sie rechtsbündig gesetzt.
+#let _ist-zahl(it) = {
+  let t = _klartext(it)
+  t != none and t.trim().match(regex("^[+\-−±]?\d[\d.,\s\u{2009}\u{202F}]*%?$")) != none
+}
 #let _symbol = $x$.body.func()
 #let _ziffern = "0123456789"
 
@@ -482,14 +504,18 @@
   set enum(indent: 0.4em, body-indent: 0.6em)
 
   show: it => if ak {
-    // Tabellen im Buchsatz-Stil (booktabs): keine senkrechten Linien,
-    // kräftige Linie oben und unten, feine unter dem Kopf.
+    // Tabellen schlicht: keine senkrechten Linien, nur eine feine Linie
+    // unter der Kopfzeile. Zahlen im Tabellenkörper stehen rechtsbündig,
+    // damit Einer unter Einern und Zehner unter Zehnern stehen.
     // Tabellenunterschriften stehen über der Tabelle.
     set table(
-      stroke: (_, y) => if y == 0 { (top: 0.8pt, bottom: 0.45pt) },
+      stroke: (_, y) => if y == 0 { (bottom: 0.5pt) },
       inset: (x: 6pt, y: 4.5pt),
     )
-    show table: t => box(stroke: (bottom: 0.8pt), t)
+    show table.cell: c => if c.y > 0 and _ist-zahl(c.body) {
+      set align(right)
+      c
+    } else { c }
     show figure.where(kind: table): set figure.caption(position: top)
     // Abbildung 1: … mit fettem Etikett, wie in Fachartikeln.
     show figure.caption: c => if c.numbering == none { c } else [#text(weight: "bold")[#c.supplement #c.counter.display(c.numbering):] #c.body]
