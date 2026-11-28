@@ -1,4 +1,4 @@
-// neotypst-stil 0.7.0
+// neotypst-stil 0.7.1
 // Lösungen für Wettbewerbe (z. B. Mathe-/Physik-Olympiade, Bundeswettbewerb),
 // aufgebaut auf stil.typ.
 

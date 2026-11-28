@@ -147,7 +147,7 @@ Alle Bausteine bleiben gleich: `aufgabe`, `teil`, `erg`, `antwort`, ausgerichtet
 | Aufgabe | grauer Kasten, Kopf fett | Kopfzeile, Stellung zwischen zwei feinen Linien, „(4 Punkte)“ | Grauflächen drucken und kopieren schlecht; Uni-Blätter und Lösungshefte trennen mit Linien |
 | Teilaufgabe | **a)** fett | (a) normal | LaTeX-Aufzählung, wie auf Übungsblättern |
 | Eulersche Zahl | kursiv | aufrecht: e, eˣ | DIN 1338 Tab. 1, ISO 80000-2 (Konstanten mit fester Bedeutung) |
-| Tabellen | Gitter | Linien nur oben, unter dem Kopf, unten; Unterschrift oben | Buchsatz (booktabs), Tabellenunterschrift über der Tabelle |
+| Tabellen | Gitter | nur eine feine Linie unter dem Kopf; Zahlen rechtsbündig; Unterschrift oben | schlichter Buchsatz, Einer unter Einern |
 | Abbildungsunterschrift | Tabelle 1: … | **Tabelle 1:** … | Fachartikel |
 | Quelltext | grau hinterlegt | ohne Fläche und Linien, nur Abstand | LaTeX `listings` ohne Rahmen |
 | Zitate | Typst-Standard | eingerückt, kleiner, ohne Anführungszeichen | Chicago ab fünf Zeilen, deutsche Uni-Vorgaben oft ab drei |
@@ -169,7 +169,7 @@ Bewusst nicht übernommen:
 
 ### Profil „schlicht“
 
-Wie „akademisch“, nur ohne die beiden feinen Linien über und unter der Aufgabenstellung. Alles andere bleibt gleich: 11 pt, Satzspiegel, Blocksatz, (a), aufrechtes e, Tabellen im Buchsatz-Stil.
+Wie „akademisch“, nur ohne die beiden feinen Linien über und unter der Aufgabenstellung. Alles andere bleibt gleich: 11 pt, Satzspiegel, Blocksatz, (a), aufrechtes e, Tabellen mit nur einer Linie unter dem Kopf.
 
 ```typst
 #show: stil.with(profil: "schlicht")

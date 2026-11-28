@@ -475,6 +475,20 @@ $ x $
         let main = r#"#import "templates/stil.typ": *
 #show: stil
 
+// Zahlen in Tabellenzellen erkennen (für rechtsbündig im Profil akademisch)
+#assert(_ist-zahl[12])
+#assert(_ist-zahl[22,2])
+#assert(_ist-zahl[1.250])
+#assert(_ist-zahl[−14,25])
+#assert(_ist-zahl[5 %])
+#assert(_ist-zahl[$12,5$])
+#assert(not _ist-zahl[Start])
+#assert(not _ist-zahl[12 km])
+#assert(not _ist-zahl[*fett* 3])
+#stil(profil: "akademisch")[
+  #table(columns: 2, table.header[A][B], [a], [7], [b], [123])
+]
+
 // Dezimalkomma ja, Argument-Kommas nein
 #assert(_neu($0,4871$.body) != none)
 #assert(_neu($f(x, y)$.body) == none)
